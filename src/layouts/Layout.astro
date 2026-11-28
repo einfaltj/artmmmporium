@@ -4,7 +4,9 @@ import Footer from '../components/Footer.astro';
 import { site } from '../data/site.js';
 
 const { noindex = false, canonical = true } = Astro.props;
-const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : Astro.url.pathname + '/';
+// Netlify serves paths lowercase (/MuralProcess/ 301s to /muralprocess/), so canonical uses the final URL.
+const rawPath = Astro.url.pathname.toLowerCase();
+const path = rawPath.endsWith('/') ? rawPath : rawPath + '/';
 const pageUrl = new URL(path, site.url).href;
 
 const jsonLd = {

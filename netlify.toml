@@ -8,17 +8,7 @@
 # Old Gatsby URLs (with trailing slashes / index files) keep resolving
 [[redirects]]
   from = "/mural-process"
-  to = "/MuralProcess"
-  status = 301
-
-[[redirects]]
-  from = "/muralprocess"
-  to = "/MuralProcess"
-  status = 301
-
-[[redirects]]
-  from = "/muralprocess/"
-  to = "/MuralProcess"
+  to = "/muralprocess/"
   status = 301
 
 [[headers]]
