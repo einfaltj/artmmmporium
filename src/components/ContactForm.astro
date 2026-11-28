@@ -1,0 +1,53 @@
+<section id="cta" class="wrapper style4 special">
+  <form
+    name="contact"
+    method="POST"
+    action="/thanks"
+    data-netlify="true"
+    data-netlify-honeypot="bot-field"
+    enctype="multipart/form-data"
+  >
+    <input type="hidden" name="form-name" value="contact" />
+    <p hidden>
+      <label>Don’t fill this out: <input name="bot-field" /></label>
+    </p>
+    <div class="row gtr-uniform">
+      <div class="col-6 col-12-xsmall">
+        <input type="text" name="name" id="name" value="" placeholder="Name" />
+      </div>
+      <div class="col-6 col-12-xsmall">
+        <input type="email" name="email" id="email" value="" placeholder="Email" />
+      </div>
+      <div class="col-6 col-12-xsmall">
+        <input type="text" name="subject" id="subject" placeholder="Subject" />
+      </div>
+      <div class="col-6 col-12-xsmall">
+        <select name="project-type" id="project-type">
+          <option value="">- Project type (optional) -</option>
+          <option value="mural">Mural</option>
+          <option value="commission">Commission</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+      <div class="col-6 col-12-xsmall">
+        <input type="text" name="city" id="city" placeholder="City (optional)" />
+      </div>
+      <div class="col-6 col-12-xsmall">
+        <input type="text" name="size" id="size" placeholder="Wall or artwork size (optional)" />
+      </div>
+      <div class="col-6 col-12-xsmall">
+        <input type="text" name="timeline" id="timeline" placeholder="Timeline (optional)" />
+      </div>
+      <div class="col-12">
+        <textarea name="message" id="message" placeholder="I want a mural that..." rows="6"></textarea>
+      </div>
+      <div class="col-12">
+        <label for="photo">Wall or reference photo (optional)</label>
+        <input type="file" name="photo" id="photo" accept="image/*" />
+      </div>
+      <p>
+        <button type="submit">Send</button>
+      </p>
+    </div>
+  </form>
+</section>

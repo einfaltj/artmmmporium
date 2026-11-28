@@ -1,13 +1,7 @@
-# Project dependencies
-.cache
 node_modules
+dist
+.astro
 yarn-error.log
-package-lock.json
-yarn.lock
-
-# Build directory
-/public
 review-shots/
 .DS_Store
-
 .env*

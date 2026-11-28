@@ -1,0 +1,64 @@
+---
+import '../assets/sass/slick.css';
+import '../assets/sass/slick-theme.css';
+
+const files = import.meta.glob('../assets/images/art/murals/redleg2021/*.jpeg', { eager: true });
+const slides = Object.entries(files)
+  .map(([p, m]) => ({ n: parseInt(p.match(/(\d+)\.jpeg$/)[1], 10), src: m.default.src }))
+  .sort((a, b) => a.n - b.n);
+---
+<div>
+  <div class="slick-slider slick-initialized" data-carousel>
+    <button type="button" class="slick-prev slick-arrow" aria-label="Previous">Previous</button>
+    <div class="slick-list" style="overflow:hidden;transition:height 500ms">
+      <div class="slick-track" style="display:flex;width:100%;transition:transform 500ms ease">
+        {slides.map((s, i) => (
+          <div class={`slick-slide${i === 0 ? ' slick-active slick-current' : ''}`} style="flex:0 0 100%;float:none;height:auto" aria-hidden={i === 0 ? 'false' : 'true'}>
+            <div><img src={s.src} alt="" style="width:100%;display:block" /></div>
+          </div>
+        ))}
+      </div>
+    </div>
+    <button type="button" class="slick-next slick-arrow" aria-label="Next">Next</button>
+    <ul class="slick-dots" style="display:block">
+      {slides.map((_, i) => (
+        <li class={i === 0 ? 'slick-active' : ''}><button type="button" aria-label={`Go to slide ${i + 1}`}>{i + 1}</button></li>
+      ))}
+    </ul>
+  </div>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((root) => {
+    const track = root.querySelector<HTMLElement>('.slick-track')!;
+    const list = root.querySelector<HTMLElement>('.slick-list')!;
+    const slides = Array.from(track.children) as HTMLElement[];
+    const dots = Array.from(root.querySelectorAll<HTMLElement>('.slick-dots li'));
+    let i = 0;
+    const fit = () => {
+      const img = slides[i].querySelector('img')!;
+      if (img.clientHeight) list.style.height = img.clientHeight + 'px';
+    };
+    const go = (n: number) => {
+      i = (n + slides.length) % slides.length; // infinite
+      track.style.transform = `translateX(-${i * 100}%)`;
+      slides.forEach((s, k) => {
+        s.classList.toggle('slick-active', k === i);
+        s.classList.toggle('slick-current', k === i);
+        s.setAttribute('aria-hidden', String(k !== i));
+      });
+      dots.forEach((d, k) => d.classList.toggle('slick-active', k === i));
+      fit();
+    };
+    root.querySelector('.slick-prev')!.addEventListener('click', () => go(i - 1));
+    root.querySelector('.slick-next')!.addEventListener('click', () => go(i + 1));
+    dots.forEach((d, k) => d.querySelector('button')!.addEventListener('click', () => go(k)));
+    root.tabIndex = 0;
+    root.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') go(i - 1);
+      if (e.key === 'ArrowRight') go(i + 1);
+    });
+    slides.forEach((s) => s.querySelector('img')!.addEventListener('load', fit));
+    window.addEventListener('resize', fit);
+    fit();
+  });
+</script>
