@@ -2,12 +2,6 @@ import { navigate } from 'gatsby';
 import React from 'react';
 // import ReCAPTCHA from 'react-google-recaptcha';
 
-function encode(data) {
-  return Object.keys(data)
-    .map(key => encodeURIComponent(key) + '=' + encodeURIComponent(data[key]))
-    .join('&');
-}
-
 export default function ContactForm() {
   const [state, setState] = React.useState({});
 
@@ -20,15 +14,8 @@ export default function ContactForm() {
   const handleSubmit = e => {
     e.preventDefault();
     const form = e.target;
-    fetch('/', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: encode({
-        'form-name': form.getAttribute('name'),
-        // 'g-recaptcha': sitekey,
-        ...state,
-      }),
-    })
+    // FormData so the optional photo upload works; browser sets the multipart header
+    fetch('/', { method: 'POST', body: new FormData(form) })
       .then(() => navigate(form.getAttribute('action')))
       .catch(error => alert(error));
   };
@@ -41,6 +28,7 @@ export default function ContactForm() {
         action="/thanks/"
         data-netlify="true"
         data-netlify-honeypot="bot-field"
+        encType="multipart/form-data"
         // data-netlify-recaptcha="true"
         onSubmit={handleSubmit}
       >
@@ -81,6 +69,41 @@ export default function ContactForm() {
               onChange={handleChange}
             />
           </div>
+          <div className="col-6 col-12-xsmall">
+            <select name="project-type" id="project-type" onChange={handleChange}>
+              <option value="">- Project type (optional) -</option>
+              <option value="mural">Mural</option>
+              <option value="commission">Commission</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div className="col-6 col-12-xsmall">
+            <input
+              type="text"
+              name="city"
+              id="city"
+              placeholder="City (optional)"
+              onChange={handleChange}
+            />
+          </div>
+          <div className="col-6 col-12-xsmall">
+            <input
+              type="text"
+              name="size"
+              id="size"
+              placeholder="Wall or artwork size (optional)"
+              onChange={handleChange}
+            />
+          </div>
+          <div className="col-6 col-12-xsmall">
+            <input
+              type="text"
+              name="timeline"
+              id="timeline"
+              placeholder="Timeline (optional)"
+              onChange={handleChange}
+            />
+          </div>
           <div className="col-12">
             <textarea
               name="message"
@@ -89,6 +112,10 @@ export default function ContactForm() {
               rows="6"
               onChange={handleChange}
             ></textarea>
+          </div>
+          <div className="col-12">
+            <label htmlFor="photo">Wall or reference photo (optional)</label>
+            <input type="file" name="photo" id="photo" accept="image/*" />
           </div>
           {/* <div className="col-12">
             <select name="subject" id="subject">

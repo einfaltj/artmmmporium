@@ -1,7 +1,7 @@
 module.exports = {
-  siteTitle: 'Artmmmporium', // <title>
+  siteTitle: 'Madeleine Einfalt — Murals & Commissions | Wylie, TX · Dallas–Fort Worth', // <title>
   manifestName: 'Artmmmporium',
-  manifestShortName: 'Landing', // max 12 characters
+  manifestShortName: 'Artmmmporium', // max 12 characters
   manifestStartUrl: '/',
   manifestBackgroundColor: '#663399',
   manifestThemeColor: '#663399',

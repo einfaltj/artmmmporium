@@ -21,6 +21,12 @@ export default function MuralProjects() {
             <li>Bring imagination and fun to children’s rooms</li>
             <li>Create maximum impact in a gripping affordable way</li>
           </ul>
+          <p>
+            Murals for homes, kids’ rooms, businesses, schools and churches,
+            serving Wylie and the greater Dallas–Fort Worth area (Dallas, Plano,
+            Allen, Murphy, Sachse, Rowlett, Garland, McKinney and Rockwall).
+            Pricing depends on the wall and the design: contact me for a quote.
+          </p>
         </header>
         <div className="col-4 col-12-medium"></div>
         <ul className="features image fit">

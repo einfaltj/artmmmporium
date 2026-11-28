@@ -48,11 +48,11 @@ const IndexPage = () => (
         <div className="content">
           <h2>About the artist:</h2>
           <p>
-            Madeleine is a self-taught artist residing in Colorado Springs, CO.
+            Madeleine is a self-taught artist residing in Wylie, TX.
             She is married to Jesse, brilliant IT professional, and they have
-            two young children. When not with her energetic children, Madeleine
+            three young children. When not with her energetic children, Madeleine
             enjoys reading, gardening and, of course, art! She is available for
-            commissions and mural work along the Front Range area.
+            commissions and mural work in the Dallas–Fort Worth area.
           </p>
         </div>
       </section>

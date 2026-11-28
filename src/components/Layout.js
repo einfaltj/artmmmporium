@@ -47,8 +47,16 @@ class Layout extends Component {
             <Helmet
               title={data.site.siteMetadata.title}
               meta={[
-                { name: 'description', content: 'Spectral' },
-                { name: 'keywords', content: 'site, web' },
+                {
+                  name: 'description',
+                  content:
+                    'Custom murals and commissioned paintings by Madeleine Einfalt in Wylie, TX, serving the Dallas–Fort Worth area. Request a quote.',
+                },
+                {
+                  name: 'keywords',
+                  content:
+                    'mural artist, murals, commissions, Wylie TX, Dallas Fort Worth, Plano, McKinney',
+                },
               ]}
             >
               <html lang="en" />

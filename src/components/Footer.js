@@ -1,9 +1,8 @@
 import React from 'react';
 import ContactIcons from './ContactIcons';
 
-let year = new Date().getFullYear();
-
 export default function Footer() {
+  const year = new Date().getFullYear(); // evaluated at build time
   return (
     <footer id="footer">
       <ContactIcons/>
