@@ -5,3 +5,6 @@ yarn-error.log
 review-shots/
 .DS_Store
 .env*
+
+# Gatsby leftovers
+.cache

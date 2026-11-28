@@ -1,4 +1,5 @@
 export const site = {
+  url: 'https://madeleineeinfalt.com/',
   title: 'Madeleine Einfalt — Murals & Commissions | Wylie, TX · Dallas–Fort Worth',
   description:
     'Custom murals and commissioned paintings by Madeleine Einfalt in Wylie, TX, serving the Dallas–Fort Worth area. Request a quote.',
