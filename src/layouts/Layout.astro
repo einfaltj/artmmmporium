@@ -1,0 +1,69 @@
+---
+import '../assets/sass/main.scss';
+import Footer from '../components/Footer.astro';
+import { site } from '../data/site.js';
+
+const { noindex = false, canonical = true } = Astro.props;
+// Netlify serves paths lowercase (/MuralProcess/ 301s to /muralprocess/), so canonical uses the final URL.
+const rawPath = Astro.url.pathname.toLowerCase();
+const path = rawPath.endsWith('/') ? rawPath : rawPath + '/';
+const pageUrl = new URL(path, site.url).href;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  url: site.url,
+  name: 'Artmmmporium',
+  description: site.description,
+  email: 'artmmmporium@gmail.com',
+  address: { '@type': 'PostalAddress', addressLocality: 'Wylie', addressRegion: 'TX', addressCountry: 'US' },
+  areaServed: ['Wylie, TX', 'Dallas–Fort Worth', 'Plano', 'McKinney', 'Allen', 'Murphy', 'Sachse', 'Rowlett', 'Garland', 'Rockwall'],
+  sameAs: site.socialLinks.filter((s) => s.url.startsWith('http')).map((s) => s.url),
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{site.title}</title>
+    <meta name="description" content={site.description} />
+    <meta name="keywords" content={site.keywords} />
+    <meta property="og:type" content="website" />
+    {canonical && <link rel="canonical" href={pageUrl} />}
+    {canonical && <meta property="og:url" content={pageUrl} />}
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta property="og:site_name" content="Artmmmporium" />
+    <meta property="og:title" content={site.title} />
+    <meta property="og:description" content={site.description} />
+    <meta name="theme-color" content={site.themeColor} />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <div class="landing main-body is-preload">
+      <div id="page-wrapper">
+        <slot />
+        <Footer />
+      </div>
+    </div>
+    <script is:inline>
+      // Spectral's is-preload class gates the entrance animations; drop it shortly after load.
+      setTimeout(function () {
+        var el = document.querySelector('.main-body');
+        if (el) el.classList.remove('is-preload');
+      }, 100);
+      // Smooth scroll for in-page "Learn More" link
+      document.querySelectorAll('a.more[href^="#"]').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          var t = document.getElementById(a.getAttribute('href').slice(1));
+          if (!t) return;
+          e.preventDefault();
+          window.scroll({ top: t.getBoundingClientRect().top + window.pageYOffset, left: 0, behavior: 'smooth' });
+        });
+      });
+    </script>
+  </body>
+</html>

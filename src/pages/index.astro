@@ -1,0 +1,50 @@
+---
+import Layout from '../layouts/Layout.astro';
+import MuralProjects from '../components/MuralProjects.astro';
+import Commissions from '../components/Commissions.astro';
+import ContactForm from '../components/ContactForm.astro';
+import aboutMe from '../assets/images/About_me.jpg';
+import { site } from '../data/site.js';
+---
+<Layout>
+  <section id="banner">
+    <div class="inner">
+      <h2>{site.heading}</h2>
+      <p>{site.subHeading}</p>
+      <ul class="actions special">
+        <li></li>
+      </ul>
+    </div>
+    <a href="#two" class="more">Learn More</a>
+  </section>
+
+  <section id="two" class="wrapper alt style2">
+    <section class="spotlight">
+      <div class="image">
+        <img src={aboutMe.src} alt="" />
+      </div>
+      <div class="content">
+        <h2>About the artist:</h2>
+        <p>
+          Madeleine is a self-taught artist residing in Wylie, TX.
+          She is married to Jesse, brilliant IT professional, and they have
+          three young children. When not with her energetic children, Madeleine
+          enjoys reading, gardening and, of course, art! She is available for
+          commissions and mural work in the Dallas–Fort Worth area.
+        </p>
+      </div>
+    </section>
+  </section>
+  <MuralProjects />
+  <Commissions />
+
+  <section id="cta" class="wrapper style4 special">
+    <div class="inner">
+      <header>
+        <h2>Thanks for stopping in!</h2>
+        <p>Have any questions? Fill out the form below!</p>
+      </header>
+    </div>
+  </section>
+  <ContactForm />
+</Layout>

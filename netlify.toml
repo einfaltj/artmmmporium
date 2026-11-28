@@ -1,0 +1,17 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Old Gatsby URLs (with trailing slashes / index files) keep resolving
+[[redirects]]
+  from = "/mural-process"
+  to = "/muralprocess/"
+  status = 301
+
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
